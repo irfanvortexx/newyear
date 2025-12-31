@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown to 2026</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f9c5d1, #f8f3d4);
+            font-family: 'Segoe UI', sans-serif;
+            color: #333;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .timer {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        #nextPageBtn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            background-color: #ff6f61;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        #nextPageBtn:hover {
+            background-color: #ff3b2e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Countdown to 1st January 2026</h1>
+    <div class="timer" id="countdown">Loading...</div>
+    <button id="nextPageBtn" onclick="goToNextPage()">Go to Next Page</button>
+
+    <script>
+        const targetDate = new Date("January 1, 2026 00:00:00").getTime();
+        const countdownElement = document.getElementById("countdown");
+        let countdownCompleted = false; // Track if countdown finished
+
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                clearInterval(timer);
+                countdownElement.innerHTML = "🎉 Happy New Year 2026! 🎉";
+                countdownCompleted = true;
+
+                // Automatically go to next page after 1 second
+                setTimeout(() => {
+                    window.location.href = "1.html";
+                }, 1000);
+
+            } else {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `${days}d : ${hours}h : ${minutes}m : ${seconds}s`;
+            }
+        }, 1000);
+
+        function goToNextPage() {
+            if (countdownCompleted) {
+                window.location.href = "1.html"; // Only go to next page if countdown finished
+            } else {
+                alert("Countdown is not finished yet! 🎉"); // Optional warning
+            }
+        }
+    </script>
+
+</body>
+
+</html>

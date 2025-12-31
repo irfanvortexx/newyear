@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise</title>
+
+    <style>
+        /* RESET */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+        /* BACKGROUND */
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #3b0a5a, #050008 60%);
+            color: #fff;
+            overflow: hidden;
+        }
+        /* GRID EFFECT */
+        
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        /* CARD */
+        
+        .card {
+            position: relative;
+            width: 320px;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+        /* TEXT */
+        
+        .card h1 {
+            font-size: 22px;
+            color: #ff8bd4;
+            margin-bottom: 6px;
+        }
+        
+        .card p {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 30px;
+        }
+        /* HEART HOLDER */
+        
+        .heart-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+        /* PROGRESS RING */
+        
+        svg {
+            position: absolute;
+            inset: 0;
+            transform: rotate(-90deg);
+        }
+        
+        circle {
+            fill: none;
+            stroke-width: 6;
+            stroke: #ff4fa3;
+            stroke-dasharray: 339;
+            stroke-dashoffset: 339;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+        /* HEART */
+        
+        .heart {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+        
+        .heart:active {
+            transform: scale(0.95);
+        }
+        /* HOLD TEXT */
+        
+        .hold-text {
+            font-size: 12px;
+            color: #aaa;
+        }
+        /* SURPRISE */
+        
+        .surprise {
+            display: none;
+            font-size: 18px;
+            color: #ff8bd4;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* REDIRECT MESSAGE */
+        
+        .redirect-message {
+            display: none;
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 10px;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.6;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>A little surprise for you</h1>
+        <p>Before this year begins</p>
+
+        <div class="heart-wrapper">
+            <svg width="120" height="120">
+            <circle cx="60" cy="60" r="54"></circle>
+        </svg>
+            <div class="heart" id="heart">❤️</div>
+        </div>
+
+        <div class="hold-text" id="holdText">Tap and hold</div>
+        <div class="surprise" id="surprise">💖 You are amazing 💖</div>
+        <div class="redirect-message" id="redirectMessage">Redirecting to your surprise...</div>
+    </div>
+
+    <script>
+        const heart = document.getElementById("heart");
+        const circle = document.querySelector("circle");
+        const surprise = document.getElementById("surprise");
+        const holdText = document.getElementById("holdText");
+        const redirectMessage = document.getElementById("redirectMessage");
+
+        let holdTime = 0;
+        let holding = false;
+        let interval;
+
+        const total = 339;
+        const duration = 3000; // 5 seconds
+
+        // REDIRECT TO 1.html (in the same directory)
+        const redirectUrl = "2.html";
+
+        function startHold() {
+            if (holding) return;
+            holding = true;
+            holdTime = 0;
+            interval = setInterval(() => {
+                holdTime += 20;
+                let progress = total - (holdTime / duration) * total;
+                circle.style.strokeDashoffset = progress;
+
+                if (holdTime >= duration) {
+                    clearInterval(interval);
+                    complete();
+                }
+            }, 20);
+        }
+
+        function endHold() {
+            if (!holding) return;
+            clearInterval(interval);
+            holding = false;
+            circle.style.strokeDashoffset = total;
+        }
+
+        function complete() {
+            holding = false;
+            circle.style.strokeDashoffset = 0;
+            heart.innerHTML = "💗";
+            holdText.style.display = "none";
+            surprise.style.display = "block";
+
+            // Show redirect message
+            setTimeout(() => {
+                redirectMessage.style.display = "block";
+            }, 500);
+
+            // Redirect to 1.html after 1.5 seconds
+            setTimeout(() => {
+                window.location.href = redirectUrl;
+            }, 1500);
+        }
+
+        /* MOUSE */
+        heart.addEventListener("mousedown", startHold);
+        document.addEventListener("mouseup", endHold);
+
+        /* TOUCH */
+        heart.addEventListener("touchstart", (e) => {
+            e.preventDefault(); // Prevent default touch behavior
+            startHold();
+        });
+        document.addEventListener("touchend", endHold);
+
+        // Optional: Prevent context menu on long press
+        heart.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+    </script>
+
+</body>
+
+</html>

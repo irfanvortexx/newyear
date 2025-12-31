@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Something is waiting</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+        /* BACKGROUND */
+        
+        body {
+            min-height: 100svh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #3b0a5a, #050008 60%);
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+        /* GRID */
+        
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        /* WRAPPER */
+        
+        .wrapper {
+            text-align: center;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-10px);
+        }
+        /* TITLE */
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+        
+        p {
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 28px;
+        }
+        /* BOARD */
+        
+        .board {
+            position: relative;
+            width: 300px;
+            height: 360px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+        /* HEART */
+        
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: #ff4fa3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            box-shadow: 0 15px 40px rgba(255, 79, 163, .7);
+            opacity: .35;
+            transition: .4s;
+        }
+        
+        .heart.active {
+            opacity: 1;
+            animation: pulse 1.4s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1)
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15)
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1)
+            }
+        }
+        /* CARDS */
+        
+        .card {
+            position: absolute;
+            width: 110px;
+            height: 150px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            color: #444;
+            cursor: grab;
+            user-select: none;
+            transition: transform .2s;
+        }
+        
+        .card span {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        /* POSITIONS */
+        
+        .distance {
+            background: #cfe3ff;
+            top: 20px;
+            left: 20px;
+            transform: rotate(-10deg)
+        }
+        
+        .stress {
+            background: #fff08c;
+            top: 10px;
+            right: 20px;
+            transform: rotate(8deg)
+        }
+        
+        .bad {
+            background: #ffd6e9;
+            top: 120px;
+            right: 10px;
+            transform: rotate(-6deg)
+        }
+        
+        .work {
+            background: #ffd8a8;
+            bottom: 20px;
+            left: 30px;
+            transform: rotate(7deg)
+        }
+        /* MOBILE */
+        
+        @media (max-width:480px) {
+            h1 {
+                font-size: 22px;
+            }
+            p {
+                margin-bottom: 20px;
+            }
+            .board {
+                width: 280px;
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <h1>Something is waiting for you</h1>
+        <p>Move the little distractions aside</p>
+
+        <div class="board" id="board">
+            <div class="heart" id="heart">💕</div>
+
+            <div class="card distance"><span>📍</span>Distance</div>
+            <div class="card stress"><span>🧠</span>Stress</div>
+            <div class="card bad"><span>🌧️</span>Bad Days</div>
+            <div class="card work"><span>💼</span>Work</div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll(".card");
+        const heart = document.getElementById("heart");
+        const board = document.getElementById("board");
+        let cleared = 0;
+
+        cards.forEach(card => {
+            let dragging = false,
+                offsetX, offsetY;
+
+            card.addEventListener("mousedown", start);
+            card.addEventListener("touchstart", start, {
+                passive: false
+            });
+
+            function start(e) {
+                dragging = true;
+                const p = e.touches ? e.touches[0] : e;
+                offsetX = p.clientX - card.offsetLeft;
+                offsetY = p.clientY - card.offsetTop;
+
+                document.addEventListener("mousemove", move);
+                document.addEventListener("touchmove", move, {
+                    passive: false
+                });
+                document.addEventListener("mouseup", end);
+                document.addEventListener("touchend", end);
+            }
+
+            function move(e) {
+                if (!dragging) return;
+                e.preventDefault();
+                const p = e.touches ? e.touches[0] : e;
+                card.style.left = p.clientX - offsetX + "px";
+                card.style.top = p.clientY - offsetY + "px";
+                card.style.transform = "rotate(0deg)";
+            }
+
+            function end() {
+                if (!dragging) return;
+                dragging = false;
+
+                document.removeEventListener("mousemove", move);
+                document.removeEventListener("touchmove", move);
+                document.removeEventListener("mouseup", end);
+                document.removeEventListener("touchend", end);
+
+                const r = card.getBoundingClientRect();
+                const b = board.getBoundingClientRect();
+
+                if (r.right < b.left || r.left > b.right || r.bottom < b.top || r.top > b.bottom) {
+                    card.style.transition = "transform .5s, opacity .5s";
+                    card.style.transform = "translateY(220px) scale(.8)";
+                    card.style.opacity = "0";
+                    setTimeout(() => card.remove(), 500);
+
+                    cleared++;
+
+                    if (cleared === cards.length) {
+                        heart.classList.add("active");
+
+                        /* 👉 REDIRECT */
+                        setTimeout(() => {
+                            window.location.href = "3.html";
+                        }, 1200);
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

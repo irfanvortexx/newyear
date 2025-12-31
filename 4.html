@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year Moments</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #2b0038, #000);
+            color: #fff;
+            overflow: hidden;
+        }
+        /* stars */
+        
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 80% 40%, #fff, transparent), radial-gradient(1px 1px at 50% 70%, #fff, transparent);
+            opacity: .4;
+            animation: stars 10s linear infinite;
+        }
+        
+        @keyframes stars {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-60px);
+            }
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 2;
+            transition: .6s ease;
+        }
+        
+        .container.fade-out {
+            opacity: 0;
+            transform: scale(.95);
+        }
+        
+        h1 {
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 1280px;
+            aspect-ratio: 16 / 9;
+            margin: auto;
+        }
+        /* CARD */
+        
+        .card {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            border-radius: 18px;
+            padding: 10px;
+            box-shadow: 0 25px 60px rgba(255, 215, 0, .25);
+            opacity: 0;
+            transition: .6s ease;
+        }
+        
+        .card.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        
+        .card.exit {
+            transform: translateY(-40px) scale(1.05);
+            opacity: 0;
+        }
+        /* IMAGE WRAPPER — FIX */
+        
+        .thumb {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* YouTube behavior */
+            object-position: center;
+            display: block;
+        }
+        /* bars */
+        
+        .bars {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .bars span {
+            width: 28px;
+            height: 4px;
+            border-radius: 3px;
+        }
+        
+        .bars span:nth-child(1) {
+            background: #ffb3d9
+        }
+        
+        .bars span:nth-child(2) {
+            background: #c9a3ff
+        }
+        
+        .bars span:nth-child(3) {
+            background: #9ee7ff
+        }
+        
+        .tap {
+            margin-top: 25px;
+            font-size: .85rem;
+            opacity: .6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="container">
+        <h1>Some moments from this year</h1>
+
+        <div class="slider" id="slider">
+
+            <div class="card active">
+                <div class="thumb"><img src="1.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"><img src="2.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"><img src="3.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+            <div class="card">
+                <div class="thumb"><img src="4.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+            <div class="card">
+                <div class="thumb"><img src="5.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+            <div class="card">
+                <div class="thumb"><img src="6.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+            <div class="card">
+                <div class="thumb"><img src="7.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+            <div class="card">
+                <div class="thumb"><img src="8.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+            <div class="card">
+                <div class="thumb"><img src="9.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+            <div class="card">
+                <div class="thumb"><img src="10.jpeg"></div>
+                <div class="bars"><span></span><span></span><span></span></div>
+            </div>
+
+        </div>
+        <div class="tap">Tap the photo to continue</div>
+        <script>
+            const slider = document.getElementById("slider");
+            const container = document.getElementById("container");
+            const cards = slider.querySelectorAll(".card");
+            const NEXT_PAGE_URL = "5.html";
+
+            let index = 0;
+
+            slider.addEventListener("click", () => {
+                if (index >= cards.length) return;
+
+                const current = cards[index];
+                current.classList.add("exit");
+
+                setTimeout(() => {
+                    current.classList.remove("active", "exit");
+                    index++;
+
+                    if (index < cards.length) {
+                        cards[index].classList.add("active");
+                    } else {
+                        container.classList.add("fade-out");
+                        setTimeout(() => location.href = NEXT_PAGE_URL, 800);
+                    }
+                }, 500);
+            });
+        </script>
+
+</body>
+
+</html>
+
+</html>

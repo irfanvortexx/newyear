@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>New Year Message for Cutiepie</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background: linear-gradient(135deg, #1a0026 0%, #000000 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    .card-container {
+        width: 100%;
+        max-width: 400px;
+        height: 85vh;
+        perspective: 1000px;
+        position: relative;
+    }
+
+    .card {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .card.flipped {
+        transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .card-front {
+        background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        text-align: center;
+        color: white;
+        cursor: pointer;
+    }
+
+    .card-front:active {
+        transform: scale(0.98);
+    }
+
+    .card-front h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .year {
+        font-size: 4rem;
+        font-weight: bold;
+        color: #fbbf24;
+        margin: 20px 0;
+        text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #fbbf24; }
+        to { text-shadow: 0 0 20px #fbbf24, 0 0 30px #f59e0b; }
+    }
+
+    .open-instruction {
+        margin-top: 20px;
+        color: #ddd6fe;
+        font-size: 0.9rem;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+
+    .card-back {
+        background: #fff7e6;
+        transform: rotateY(180deg);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        border: 3px solid #c084fc;
+    }
+
+    .message-container {
+        flex: 1;
+        padding: 25px 20px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        position: relative;
+    }
+
+    .message-scroll {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: min-content;
+        padding-bottom: 20px;
+    }
+
+    .message {
+        color: #4c1d95;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        text-align: center;
+        padding: 0 5px;
+    }
+
+    .message p {
+        margin-bottom: 18px;
+        white-space: pre-line;
+    }
+
+    .heart {
+        color: #f87171;
+        animation: heartbeat 1.2s infinite;
+        display: inline-block;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    .signature {
+        font-family: cursive;
+        font-size: 1.2rem;
+        color: #7c3aed;
+        text-align: right;
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 2px dashed #c084fc;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #8b5cf6, #c4b5fd);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        z-index: 10;
+    }
+
+    .close-btn:active {
+        transform: scale(0.9);
+    }
+
+    /* Custom scrollbar for message */
+    .message-container::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .message-container::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+    }
+
+    .message-container::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #8b5cf6, #c4b5fd);
+        border-radius: 10px;
+    }
+
+    /* Mobile optimizations */
+    @media (max-width: 480px) {
+        .card-container {
+            height: 80vh;
+            max-width: 350px;
+        }
+        
+        .card-front h1 {
+            font-size: 1.5rem;
+        }
+        
+        .year {
+            font-size: 3.5rem;
+        }
+        
+        .message {
+            font-size: 1rem;
+        }
+        
+        .signature {
+            font-size: 1.1rem;
+        }
+    }
+
+    @media (max-width: 350px) {
+        .card-container {
+            height: 75vh;
+        }
+        
+        .card-front {
+            padding: 20px;
+        }
+        
+        .card-front h1 {
+            font-size: 1.3rem;
+        }
+        
+        .year {
+            font-size: 3rem;
+        }
+        
+        .message {
+            font-size: 0.95rem;
+        }
+    }
+
+    /* iOS specific fixes */
+    @supports (-webkit-touch-callout: none) {
+        .card-container {
+            height: 82vh;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="card-container">
+    <div class="card" id="card">
+        <!-- Front of card (Cover) -->
+        <div class="card-front" id="cardFront">
+            <h1>HAPPY NEW YEAR</h1>
+            <div class="year">2026</div>
+            <p>A special message inside for you</p>
+            <div class="open-instruction">
+                Tap to open ↓
+            </div>
+        </div>
+
+        <!-- Back of card (Message) -->
+        <div class="card-back">
+            <button class="close-btn" id="closeBtn">✕</button>
+            <div class="message-container">
+                <div class="message-scroll">
+                    <div class="message">
+                       <p>
+    <strong>July</strong><br>
+    We started our conversation on 8th July 2025, Tuesday.<br>
+    We started with hii on Snapchat.<br>
+    I saw that person on the 3rd day of our college SIP program at the AAA hall.<br>
+    We started our conversation on WhatsApp: "Hii Irfan" at 6:42 PM.<br>
+    On 9th July, scale Avan ta iruthathu and he changed a nickname on Instagram as Batwoman 🦇.<br>
+    On 11th July he came to my home street first time. And periods I told her for the first time at 3:41 AM.<br>
+    16th July - Shirt selection.<br>
+    17th July - First time Dairy Milk vangi kuduthan.<br>
+    He met my family on 19th July at Hello Mobiles shop.<br>
+    I brought my new phone on that day.<br>
+    On 20th July, first time I called her "Paa".<br>
+    On 21st July, our first fight (health issue).<br>
+    22nd July - "Vaa Senthazhni" song lyrics chat.<br>
+    24th July - I saved him as "Thambi" on Insta nickname.<br>
+    On 31st July he told me he is my crush.<br>
+</p>
+
+<p>
+    <strong>August</strong><br>
+    2nd August - Our first outside meet at Mercely's Ice Parlour.<br>
+    8th August - First video call with her on Varalakshmi Noombu.<br>
+    16th August - SMS chat.<br>
+    17th August - 2nd video call.<br>
+    22nd August - 3rd video call.<br>
+    24th August - Her ex message on Insta.<br>
+    25th August - First internal paper distribution.<br>
+    27th August - Most important day in my life, I proposed to her 😍 and he accepted it 💕.<br>
+    30th August - He made a website to propose me: <a href="https://irfanvortexx.github.io/irfan/">Click Here</a> at 7:16 PM, and Reshma shot a video and sent it to her.<br>
+    He told me he will become my emotional support person.<br>
+</p>
+
+<p>
+    <strong>September</strong><br>
+    2nd September - Dream.<br>
+    4th September - First time he said "Qalbi" and in chat we held hands using emojis.<br>
+    5th September - First time he called me "Baby".<br>
+    7th September - Kal la adipattathu 🥺.<br>
+    8th September - Ghibli art edit photo and college leave, V2 la iruthom. First video call.<br>
+    9th September - First time we held our hands 🤝🏻✨.<br>
+    15th September - 4th video call and mini trailer about fight.<br>
+    16th September - He told me "You don't fall in our major age, we got married." Second video call.<br>
+    19th September - Second time we held our hands 🤝🏻✨.<br>
+    20th September - 3rd time he brought Dairy Milk for me.<br>
+    21st September - First time he called me "Amma". Second time he hurts me (mama ponnu pair). I deleted his phone chat history fully, he was worried about that.<br>
+    22nd September - Conference video call (me, her, and Resh).<br>
+    26th September - We held hands and first time I fed her semiya kichadi.<br>
+    30th September - First kiss and first hug at Mercely's Ice Cream shop.<br>
+    He went to Chennai with her sister by train.<br>
+</p>
+
+<p>
+    <strong>October</strong><br>
+    1–5 October - He went to Chennai with her sister.<br>
+    6th October - We met after 5 days, I was very happy to see her face.<br>
+    7th October - He kissed me in front of Sri.<br>
+    9th October - First time lip kiss. He sent scan reports of Hitler's eye operation.<br>
+    10th October - Second lip kiss, first full hug, he lifted me. Secret opens to her, he understood my feelings 🥺🥹.<br>
+    12th October - First outing date to The Caramel Bakes.<br>
+    14th October - He made a con-call to Hitler and sent a call recording of her and Hitler conversation.<br>
+    15th October - We hugged and lip kissed, he wore a grape-colored shirt.<br>
+    16th October - We hugged and lip kissed, he wore a black-colored shirt. He calls me "Oii Pondatti" for the first time (10:56 PM).<br>
+    19th October - I gave him a text "Ummah" 💋.<br>
+    20th October - Morning video call and showed him my cloak.<br>
+    21st October - He says "I am very lucky person because you are mine and I found you".<br>
+    22nd October - I presented a watch for his birthday. He hugged and kissed me.<br>
+    23rd October - He couldn't come to college and asked for help to bring his calculator from M.Com class. I went to my Chithappa marriage function.<br>
+    24th October - He missed me and says "I am always with you ❤️💕 Mrs Irfan".<br>
+    26th October - Communication gap.<br>
+    27th October - He brought Amul Dark Chocolate and walked through my street to see me 🥺.<br>
+    28th October - He brought a ring. He talked like Dharshan to Shashu.<br>
+    29th October - I went to Thatha Thithi in Papanasam. He went to Hitler's eye checkup.<br>
+    30th October - He sent "Kannane Kanne" song lyrics. Mercelys Poonom and I picked him on Sow's scooty. He came and ate ice cream. After dropping him, he kissed me.<br>
+    31st October - He secretly made a website for my birthday surprise but I found it 😜. We met and I drove a scooter for the first time. I got a short bike ride with him 🛵. Later I went to his area to meet Thangam Akka at her tuition. I was really happy that day.<br>
+</p>
+
+<p>
+    <strong>November</strong><br>
+    3rd November - Tamil sem exam (Exam hall paiyan matteru sainda).<br>
+    4th November - Sri anna ta pesuna issue sainda.<br>
+    5th November - English sem exam.<br>
+    6th November - Hitler check up (type result and appa brought a biryani for me).<br>
+    7th November - Madurai eye hospital poononom.<br>
+    8th November - Insta DP matteru.<br>
+    9th November - He tells about me (Ne innum baby mind set tha iruka enta).<br>
+    Shashu ta Irfan pesunan.<br>
+    We played a love understanding game (quiz).<br>
+</p>
+<p>
+    <strong>December</strong><br>
+    1st December - Went to the outing with Irfan, Akil Anna, and Sri to Mercelys.<br>
+    9th December - Went to the outing with Irfan to Thendral Nagar side way through the scooter.<br>
+    24th December - He brought an Amul Dark Chocolate for me.<br>
+    24th December - Went on a bike ride with him during my date time.<br>
+    27th December - Iffey, Resh, and I went to Mercelys Ice Cream Shop Poonom. Resh's Appa came 🤯 Justu Missu 😱.<br>
+    30th December - Went together on a bike ride.<br>
+    31st December - Went to Mercelys Ice Cream Shop (Rose Milk and Chocolate Ice Cream).<br>
+</p>
+
+                        <div class="signature">— Your Love</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const card = document.getElementById('card');
+    const cardFront = document.getElementById('cardFront');
+    const closeBtn = document.getElementById('closeBtn');
+    const messageContainer = document.querySelector('.message-container');
+    let isFlipped = false;
+    let isAnimating = false;
+
+    function flipCard() {
+        if (isAnimating) return;
+        
+        isAnimating = true;
+        isFlipped = !isFlipped;
+        
+        if (isFlipped) {
+            card.classList.add('flipped');
+            // Scroll to top when opening
+            setTimeout(() => {
+                messageContainer.scrollTop = 0;
+            }, 400);
+        } else {
+            card.classList.remove('flipped');
+        }
+        
+        // Play subtle flip sound
+        playFlipSound();
+        
+        setTimeout(() => {
+            isAnimating = false;
+        }, 800);
+    }
+
+    function playFlipSound() {
+        try {
+            // Create subtle flip sound using Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(250, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(150, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.08, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        } catch (e) {
+            // Fallback if Web Audio API not supported
+        }
+    }
+
+    // Event Listeners
+    cardFront.addEventListener('click', flipCard);
+    closeBtn.addEventListener('click', flipCard);
+
+    // Touch event handlers with visual feedback
+    cardFront.addEventListener('touchstart', (e) => {
+        if (e.cancelable) e.preventDefault();
+        cardFront.style.transform = 'scale(0.98)';
+    }, { passive: false });
+
+    cardFront.addEventListener('touchend', () => {
+        cardFront.style.transform = 'scale(1)';
+        flipCard();
+    });
+
+    closeBtn.addEventListener('touchstart', (e) => {
+        if (e.cancelable) e.preventDefault();
+        closeBtn.style.transform = 'scale(0.9)';
+    }, { passive: false });
+
+    closeBtn.addEventListener('touchend', () => {
+        closeBtn.style.transform = 'scale(1)';
+        flipCard();
+    });
+
+    // Handle message scrolling - prevent card flip when scrolling message
+    messageContainer.addEventListener('touchstart', (e) => {
+        messageContainer.startY = e.touches[0].clientY;
+        messageContainer.scrollTopAtStart = messageContainer.scrollTop;
+    }, { passive: true });
+
+    messageContainer.addEventListener('touchmove', (e) => {
+        if (!messageContainer.startY) return;
+        
+        const currentY = e.touches[0].clientY;
+        const diffY = messageContainer.startY - currentY;
+        
+        // Check if we're at the top or bottom of scroll
+        const isAtTop = messageContainer.scrollTop === 0;
+        const isAtBottom = messageContainer.scrollHeight - messageContainer.scrollTop <= messageContainer.clientHeight + 1;
+        
+        // If trying to scroll beyond boundaries, prevent default to avoid pull-to-refresh
+        if ((isAtTop && diffY < 0) || (isAtBottom && diffY > 0)) {
+            if (e.cancelable) e.preventDefault();
+        }
+    }, { passive: false });
+
+    // Prevent accidental card flip when scrolling message
+    messageContainer.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+
+    // Handle ESC key to close
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isFlipped) {
+            flipCard();
+        }
+    });
+
+    // iOS rubber band effect prevention
+    document.addEventListener('touchmove', (e) => {
+        if (isFlipped && messageContainer.scrollHeight > messageContainer.clientHeight) {
+            // Allow default behavior only for message container scrolling
+            return;
+        }
+        
+        if (!isFlipped || e.target === cardFront || e.target === closeBtn) {
+            return;
+        }
+        
+        // Prevent default on body when card is flipped (except for message scrolling)
+        if (e.cancelable && !messageContainer.contains(e.target)) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+</script>
+</body>
+</html>

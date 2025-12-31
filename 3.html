@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golden Ticket</title>
+
+    <style>
+        /* RESET */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+        /* BODY */
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #2a003d, #000), radial-gradient(circle at bottom right, #1a002a, #000);
+            background-blend-mode: screen;
+            overflow: hidden;
+        }
+        /* STAR EFFECT */
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1px 1px at 40% 80%, #fff, transparent), radial-gradient(1px 1px at 80% 20%, #fff, transparent);
+            opacity: .4;
+        }
+        /* CONTAINER */
+        
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        /* TICKET */
+        
+        .ticket {
+            width: 360px;
+            max-width: 90vw;
+            background: #0e1a2f;
+            border-radius: 18px;
+            padding: 28px 24px;
+            border: 3px solid #e6c97a;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 0 40px rgba(230, 201, 122, .35);
+        }
+        /* SIDE CUTS */
+        
+        .ticket::before,
+        .ticket::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            background: #000;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .ticket::before {
+            left: -9px;
+        }
+        
+        .ticket::after {
+            right: -9px;
+        }
+        /* ICON */
+        
+        .icon {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 12px;
+            background: #3b2d0a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #f5c84b;
+        }
+        /* TEXT */
+        
+        .title {
+            color: #f5c84b;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 12px;
+            opacity: .7;
+            margin-bottom: 16px;
+        }
+        
+        .line {
+            border-top: 1px dashed rgba(255, 255, 255, .25);
+            margin: 14px 0;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 14px;
+        }
+        
+        .expiry {
+            font-size: 12px;
+            opacity: .6;
+        }
+        /* BUTTON */
+        
+        .btn {
+            margin-top: 24px;
+            padding: 12px 22px;
+            background: linear-gradient(145deg, #2b1d05, #000);
+            border: 1px solid #e6c97a;
+            border-radius: 22px;
+            color: #f5c84b;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 12px rgba(245, 200, 75, .25);
+            transition: transform .15s, box-shadow .15s;
+        }
+        
+        .btn:active {
+            transform: scale(.94);
+        }
+        /* GOLD PAPER POP */
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #fff6c1 0%, #f5c84b 35%, #e6c97a 55%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .btn.pop::after {
+            animation: goldPop .5s ease-out forwards;
+        }
+        
+        @keyframes goldPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: .9;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(8);
+                opacity: .7;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(12);
+                opacity: 0;
+            }
+        }
+        /* MOBILE */
+        
+        @media(max-width:480px) {
+            .ticket {
+                padding: 22px 18px;
+            }
+            .title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="ticket">
+            <div class="icon">🎟️</div>
+            <div class="title">GOLDEN TICKET</div>
+            <div class="subtitle">VALID FOR EVERY DAY AHEAD</div>
+            <div class="line"></div>
+            <div class="quote">"Unlimited Love & Smiles"</div>
+            <div class="expiry">No expiration date</div>
+        </div>
+
+        <button class="btn" id="claimBtn">CLAIM TICKET &gt;</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById("claimBtn");
+
+        btn.addEventListener("click", () => {
+            btn.classList.remove("pop");
+            void btn.offsetWidth; // reset animation
+            btn.classList.add("pop");
+
+            setTimeout(() => {
+                window.location.href = "4.html";
+            }, 500);
+        });
+    </script>
+
+</body>
+
+</html>
